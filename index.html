@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22471 — Complete Answer Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --surface: #faf7f2;
+  --surface2: #eee8da;
+  --border: #d4c9b5;
+  --accent: #c0392b;
+  --accent2: #2c3e50;
+  --accent3: #27ae60;
+  --gold: #d4a017;
+  --text: #1a1a1a;
+  --muted: #7a6e5f;
+  --code-bg: #1e2030;
+  --code-text: #cdd6f4;
+  --critical: #c0392b;
+  --high: #d4a017;
+  --medium: #2980b9;
+  --low: #27ae60;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lora', Georgia, serif;
+  line-height: 1.7;
+}
+
+/* ── TOP NAV ── */
+.topbar {
+  background: var(--accent2);
+  color: #fff;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+}
+.topbar-left {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+.topbar-left span { color: #f5c518; }
+.topbar-right {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.nav-pill:hover { background: rgba(255,255,255,0.25); }
+.nav-pill.active { background: #f5c518; color: #000; }
+
+/* ── HERO ── */
+header {
+  background: var(--accent2);
+  color: #fff;
+  padding: 64px 48px 48px;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(245,197,24,0.08);
+}
+header::after {
+  content: 'ANSWERS';
+  position: absolute;
+  bottom: -30px; right: 30px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 140px;
+  color: rgba(255,255,255,0.04);
+  letter-spacing: -4px;
+  pointer-events: none;
+}
+.h-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #f5c518;
+  margin-bottom: 16px;
+}
+header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+header h1 em { color: #f5c518; font-style: normal; }
+header p { color: rgba(255,255,255,0.6); font-size: 15px; font-family: 'JetBrains Mono', monospace; }
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding: 16px 48px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  position: sticky;
+  top: 52px;
+  z-index: 90;
+}
+.filter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-right: 4px;
+}
+.fbtn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 6px 14px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.fbtn:hover { border-color: var(--accent2); color: var(--accent2); }
+.fbtn.active { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.fbtn.f-critical.active { background: var(--critical); border-color: var(--critical); }
+.fbtn.f-high.active { background: var(--high); border-color: var(--high); color: #000; }
+.fbtn.f-medium.active { background: var(--medium); border-color: var(--medium); }
+.fbtn.f-low.active { background: var(--low); border-color: var(--low); }
+
+/* ── MAIN LAYOUT ── */
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
+
+/* ── SECTION DIVIDER ── */
+.sec-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 48px 0 24px;
+}
+.sec-divider-line { flex: 1; height: 1px; background: var(--border); }
+.sec-divider-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 3px;
+}
+.sdl-critical { background: #fdecea; color: var(--critical); border: 1.5px solid #f5b7b1; }
+.sdl-high { background: #fef9e7; color: #a07808; border: 1.5px solid #f9d77a; }
+.sdl-medium { background: #ebf5fb; color: #1a5276; border: 1.5px solid #aed6f1; }
+.sdl-low { background: #e9f7ef; color: #1e8449; border: 1.5px solid #a9dfbf; }
+
+/* ── QUESTION CARD ── */
+.q-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  animation: fadeUp 0.35s ease both;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.q-header {
+  display: flex;
+  align-items: stretch;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+.q-header:hover { background: var(--surface2); }
+.q-header.open { border-bottom-color: var(--border); }
+
+.q-priority-bar {
+  width: 5px;
+  flex-shrink: 0;
+}
+.pb-critical { background: var(--critical); }
+.pb-high { background: var(--high); }
+.pb-medium { background: var(--medium); }
+.pb-low { background: var(--low); }
+
+.q-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--border);
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.q-info { flex: 1; padding: 16px 16px 16px 8px; }
+.q-topic-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.q-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.q-meta-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 16px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.freq-chip {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+.freq-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.p-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.pb-c { background: #fdecea; color: var(--critical); }
+.pb-h { background: #fef9e7; color: #a07808; }
+.pb-m { background: #ebf5fb; color: #1a5276; }
+.pb-l { background: #e9f7ef; color: #1e8449; }
+
+.expand-icon {
+  font-size: 18px;
+  color: var(--muted);
+  transition: transform 0.25s;
+  margin-left: 8px;
+}
+.expand-icon.open { transform: rotate(180deg); }
+
+/* ── ANSWER BODY ── */
+.q-answer {
+  display: none;
+  padding: 24px 28px 28px;
+  border-top: 1.5px solid var(--border);
+  background: #fff;
+}
+.q-answer.open { display: block; }
+
+.ans-section { margin-bottom: 20px; }
+.ans-section:last-child { margin-bottom: 0; }
+
+.ans-heading {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent2);
+  border-bottom: 1px solid var(--surface2);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.ans-text {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #2a2a2a;
+}
+
+.ans-text p { margin-bottom: 10px; }
+.ans-text strong { color: var(--accent2); }
+
+/* Table */
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-family: 'JetBrains Mono', monospace;
+  margin: 12px 0;
+}
+.cmp-table th {
+  background: var(--accent2);
+  color: #fff;
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.cmp-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  font-family: 'Lora', serif;
+  font-size: 13.5px;
+}
+.cmp-table tr:nth-child(even) td { background: var(--surface); }
+.cmp-table tr:hover td { background: var(--surface2); }
+
+/* Code block */
+.code-block {
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  padding: 20px 24px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 12px 0;
+  position: relative;
+  border: 1px solid #2a2d3e;
+}
+.code-label {
+  position: absolute;
+  top: 8px; right: 12px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6c7086;
+}
+.kw { color: #cba6f7; }
+.cm { color: #6c7086; font-style: italic; }
+.str { color: #a6e3a1; }
+.num { color: #fab387; }
+.fn { color: #89dceb; }
+.inc { color: #f38ba8; }
+.pp { color: #f9e2af; }
+
+/* Step-by-step */
+.steps { counter-reset: step-counter; list-style: none; padding: 0; margin: 12px 0; }
+.steps li {
+  counter-increment: step-counter;
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.steps li::before {
+  content: counter(step-counter);
+  background: var(--accent2);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.steps li .step-content { flex: 1; font-size: 14px; }
+.steps li .step-formula {
+  background: var(--surface2);
+  border-left: 3px solid var(--accent2);
+  padding: 8px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  margin-top: 6px;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Callout box */
+.callout {
+  background: #fef9e7;
+  border: 1.5px solid #f9d77a;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.callout.info { background: #ebf5fb; border-color: #aed6f1; }
+.callout.success { background: #e9f7ef; border-color: #a9dfbf; }
+.callout.danger { background: #fdecea; border-color: #f5b7b1; }
+.callout-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+/* Interrupt table */
+.int-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+.int-table th { background: #2c3e50; color: #fff; padding: 8px 10px; text-align: left; }
+.int-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; }
+.int-table tr:nth-child(even) td { background: var(--surface); }
+
+/* Bullet list */
+.ans-list { padding-left: 0; list-style: none; margin: 8px 0; }
+.ans-list li {
+  padding: 5px 0 5px 24px;
+  position: relative;
+  font-size: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+.ans-list li:last-child { border-bottom: none; }
+.ans-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent2);
+  font-size: 12px;
+  top: 7px;
+}
+
+/* Diagram placeholder */
+.diagram-box {
+  background: var(--surface2);
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  text-align: center;
+  margin: 12px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+.diagram-art {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre;
+  text-align: left;
+  display: inline-block;
+  color: var(--text);
+  background: var(--surface);
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* Papers used tag */
+.papers-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--surface2);
+}
+.p-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: var(--surface2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.p-chip-label { font-size: 10px; color: var(--muted); align-self: center; font-family: 'JetBrains Mono', monospace; }
+
+.q-card.hidden { display: none; }
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  letter-spacing: 0.1em;
+}
+
+@media(max-width:600px){
+  header { padding: 36px 20px 32px; }
+  main { padding: 24px 16px; }
+  .filter-bar { padding: 12px 16px; }
+  .q-number { min-width: 40px; font-size: 18px; }
+  .topbar { padding: 0 16px; }
+  .topbar-right { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">22471 <span>·</span> Answer Bank</div>
+  <div class="topbar-right">
+    <button class="nav-pill" onclick="expandAll()">Expand All</button>
+    <button class="nav-pill" onclick="collapseAll()">Collapse All</button>
+  </div>
+</div>
+
+<header>
+  <div class="h-tag">Subject 22471 · Microcontroller &amp; Applications · MSBTE</div>
+  <h1>Complete<br><em>Answer Bank</em></h1>
+  <p>18 most-repeated questions · Full answers + step-by-step solutions · 6 papers analysed</p>
+</header>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="fbtn active" onclick="filter('all',this)">All (18)</button>
+  <button class="fbtn f-critical" onclick="filter('critical',this)">🔥 Critical (7)</button>
+  <button class="fbtn f-high" onclick="filter('high',this)">⭐ High (5)</button>
+  <button class="fbtn f-medium" onclick="filter('medium',this)">Medium (4)</button>
+  <button class="fbtn f-low" onclick="filter('low',this)">Low (2)</button>
+</div>
+
+<main>
+
+<!-- ════════════════════════════════════════════ CRITICAL ════ -->
+<div class="sec-divider">
+  <div class="sec-divider-line"></div>
+  <div class="sec-divider-label sdl-critical">🔥 Critical Priority — 5 to 6× Repeated</div>
+  <div class="sec-divider-line"></div>
+</div>
+
+<!-- Q1: IR Sensor -->
+<div class="q-card" data-p="critical">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-critical"></div>
+    <div class="q-number">01</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Sensors &amp; Interfacing</div>
+      <div class="q-title">IR Sensor — Interfacing Diagram &amp; C Program to read value on Port P2</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--critical)">6×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-c">CRITICAL</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+
+    <div class="ans-section">
+      <div class="ans-heading">📡 What is an IR Sensor?</div>
+      <div class="ans-text">
+        <p>An <strong>IR (Infrared) sensor</strong> consists of an IR LED (transmitter) and a photodiode (receiver). When an object comes close, it reflects the IR light back to the receiver. The output pin goes <strong>LOW (0)</strong> when object detected, <strong>HIGH (1)</strong> when no object.</p>
+      </div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-heading">🔌 Interfacing Diagram (IR Sensor ↔ 8051)</div>
+      <div class="diagram-art">
+  IR SENSOR MODULE          8051 MICROCONTROLLER
+  ┌─────────────────┐       ┌─────────────────────┐
+  │  VCC  ──────────┼───────┼── +5V               │
+  │  GND  ──────────┼───────┼── GND               │
+  │  OUT  ──────────┼───────┼── P2.0 (Input pin)  │
+  └─────────────────┘       │                     │
+                            │  P2.0 reads HIGH/LOW│
+  IR LED ──► ◄── Photodiode │  based on detection │
+  (Transmitter) (Receiver)  └─────────────────────┘
+
+  Note: Add a 330Ω resistor in series with VCC to IR sensor.
+  Output is ACTIVE LOW — logic 0 = object detected.
+      </div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program — Read IR Sensor &amp; Output to P2</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="pp">#define</span> IR_SENSOR P1    <span class="cm">// IR sensor connected to P1</span>
+<span class="pp">#define</span> OUTPUT    P2    <span class="cm">// Output port</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    P1 = <span class="num">0xFF</span>;         <span class="cm">// Set P1 as input</span>
+    P2 = <span class="num">0x00</span>;         <span class="cm">// Clear P2</span>
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        P2 = P1;        <span class="cm">// Read IR sensor → send to P2</span>
+    }
+}
+      </div>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program — Obstacle Detection Version</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="kw">sbit</span> IR  = P1^0;    <span class="cm">// IR output connected to P1.0</span>
+<span class="kw">sbit</span> LED = P2^0;    <span class="cm">// LED on P2.0</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    P1 = <span class="num">0xFF</span>;         <span class="cm">// P1 as input</span>
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        <span class="kw">if</span>(IR == <span class="num">0</span>)     <span class="cm">// Object detected (active LOW)</span>
+            LED = <span class="num">1</span>;   <span class="cm">// Turn ON LED</span>
+        <span class="kw">else</span>
+            LED = <span class="num">0</span>;   <span class="cm">// Turn OFF LED</span>
+    }
+}
+      </div>
+    </div>
+
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span><span class="p-chip">23242</span><span class="p-chip">22232</span><span class="p-chip">314338</span><span class="p-chip">23242-Q6</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q2: Von Neumann vs Harvard -->
+<div class="q-card" data-p="critical">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-critical"></div>
+    <div class="q-number">02</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Architecture</div>
+      <div class="q-title">Compare Von-Neumann and Harvard Architecture</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--critical)">6×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-c">CRITICAL</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">Comparison Table</div>
+      <table class="cmp-table">
+        <tr><th>Parameter</th><th>Von-Neumann</th><th>Harvard</th></tr>
+        <tr><td>Memory</td><td>Single shared memory for data &amp; instructions</td><td>Separate memories for data &amp; instructions</td></tr>
+        <tr><td>Bus</td><td>Single bus for data &amp; instructions</td><td>Separate buses for data &amp; instructions</td></tr>
+        <tr><td>Speed</td><td>Slower — bus becomes a bottleneck</td><td>Faster — simultaneous fetch possible</td></tr>
+        <tr><td>Clock Cycles</td><td>More clock cycles per instruction</td><td>Fewer clock cycles per instruction</td></tr>
+        <tr><td>Physical Address</td><td>Same address space for code &amp; data</td><td>Different address spaces</td></tr>
+        <tr><td>Cost</td><td>Less expensive (simpler design)</td><td>More expensive (complex design)</td></tr>
+        <tr><td>Flexibility</td><td>More flexible — memory can be used for both</td><td>Less flexible — fixed separation</td></tr>
+        <tr><td>Example</td><td>Most desktop PCs (x86)</td><td>8051 Microcontroller, PIC, ARM</td></tr>
+      </table>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">Key Point to Remember</div>
+      <div class="callout">
+        <div class="callout-title">💡 Exam Tip</div>
+        8051 uses <strong>Harvard Architecture</strong> — it has separate Program Memory (ROM) and Data Memory (RAM) with separate buses. This is why 8051 can fetch the next instruction while executing the current one.
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span><span class="p-chip">23242</span><span class="p-chip">22232</span><span class="p-chip">12223</span><span class="p-chip">314338</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q3: ARM7 -->
+<div class="q-card" data-p="critical">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-critical"></div>
+    <div class="q-number">03</div>
+    <div class="q-info">
+      <div class="q-topic-tag">ARM7 Processor</div>
+      <div class="q-title">ARM7/TDMI — Features, Processor List &amp; Applications; Differentiate ARM7 Processors</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--critical)">6×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-c">CRITICAL</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">ARM7/TDMI — Full Form</div>
+      <div class="ans-text">
+        <p><strong>T</strong> = 16-bit Thumb instruction set &nbsp;|&nbsp; <strong>D</strong> = Debug extension &nbsp;|&nbsp; <strong>M</strong> = Enhanced Multiplier &nbsp;|&nbsp; <strong>I</strong> = Embedded ICE (In-Circuit Emulator)</p>
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">Features of ARM7/TDMI</div>
+      <ul class="ans-list">
+        <li>32-bit RISC processor with Harvard architecture</li>
+        <li>Supports two instruction sets: 32-bit ARM &amp; 16-bit Thumb</li>
+        <li>3-stage pipeline: Fetch → Decode → Execute</li>
+        <li>Operating voltage: 1.8V–3.3V (low power)</li>
+        <li>Clock speed up to 133 MHz</li>
+        <li>On-chip cache and memory management unit (MMU)</li>
+        <li>Supports JTAG debugging interface</li>
+        <li>Can address up to 4 GB memory space (32-bit address bus)</li>
+      </ul>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">Processors Available in ARM7 Family</div>
+      <table class="cmp-table">
+        <tr><th>Processor</th><th>Key Feature</th><th>Used In</th></tr>
+        <tr><td>ARM7TDMI</td><td>Base model, 3-stage pipeline, no cache</td><td>GBA, older phones</td></tr>
+        <tr><td>ARM7TDMI-S</td><td>Synthesizable (soft) version of ARM7TDMI</td><td>Custom SoC designs</td></tr>
+        <tr><td>ARM720T</td><td>ARM7TDMI + 8KB cache + MMU</td><td>Linux-capable devices</td></tr>
+        <tr><td>ARM7EJ-S</td><td>DSP extension + Jazelle (Java in hardware)</td><td>Feature phones</td></tr>
+        <tr><td>ARM740T</td><td>ARM7TDMI + MPU (no MMU)</td><td>Embedded control</td></tr>
+      </table>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">Applications of ARM7/TDMI</div>
+      <ul class="ans-list">
+        <li>Mobile phones and PDAs</li>
+        <li>Digital cameras and MP3 players</li>
+        <li>Automotive embedded systems (ABS, ECU)</li>
+        <li>Industrial control systems</li>
+        <li>Hard disk controllers</li>
+        <li>Printers and network routers</li>
+        <li>Game consoles (Game Boy Advance)</li>
+        <li>Medical devices (portable equipment)</li>
+      </ul>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span><span class="p-chip">23242</span><span class="p-chip">22232</span><span class="p-chip">12223</span><span class="p-chip">23124-Q4</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q4: Embedded C vs Assembly -->
+<div class="q-card" data-p="critical">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-critical"></div>
+    <div class="q-number">04</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Programming</div>
+      <div class="q-title">Differentiate Embedded C vs Assembly Language Programming</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--critical)">5×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-c">CRITICAL</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">Comparison Table</div>
+      <table class="cmp-table">
+        <tr><th>Parameter</th><th>Embedded C</th><th>Assembly Language</th></tr>
+        <tr><td>Language Level</td><td>High-level language</td><td>Low-level language</td></tr>
+        <tr><td>Readability</td><td>Easy to read and understand</td><td>Difficult to read</td></tr>
+        <tr><td>Portability</td><td>Portable across different processors</td><td>Not portable — processor specific</td></tr>
+        <tr><td>Execution Speed</td><td>Relatively slower</td><td>Faster — direct hardware control</td></tr>
+        <tr><td>Memory Usage</td><td>Uses more memory</td><td>Very efficient memory use</td></tr>
+        <tr><td>Debugging</td><td>Easy to debug</td><td>Difficult to debug</td></tr>
+        <tr><td>Development Time</td><td>Less time to develop</td><td>More time required</td></tr>
+        <tr><td>Hardware Access</td><td>Via special keywords (sbit, sfr)</td><td>Direct register-level access</td></tr>
+        <tr><td>Compiler Needed</td><td>Yes (Keil, SDCC, etc.)</td><td>Only Assembler needed</td></tr>
+        <tr><td>Example</td><td>P1 = 0xFF;</td><td>MOV P1, #0FFH</td></tr>
+      </table>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span><span class="p-chip">23242</span><span class="p-chip">22232</span><span class="p-chip">12223</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q5: Interrupts -->
+<div class="q-card" data-p="critical">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-critical"></div>
+    <div class="q-number">05</div>
+    <div class="q-info">
+      <div class="q-topic-tag">8051 Microcontroller</div>
+      <div class="q-title">8051 Interrupts — Priorities &amp; Vector Locations</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--critical)">5×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-c">CRITICAL</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">8051 Interrupt Sources</div>
+      <table class="int-table">
+        <tr><th>Priority</th><th>Interrupt</th><th>Vector Address</th><th>Triggered By</th></tr>
+        <tr><td>1 (Highest)</td><td>Reset</td><td>0000H</td><td>Hardware Reset pin</td></tr>
+        <tr><td>2</td><td>INT0 (External 0)</td><td>0003H</td><td>Pin P3.2 (active LOW)</td></tr>
+        <tr><td>3</td><td>Timer 0 (TF0)</td><td>000BH</td><td>Timer 0 overflow</td></tr>
+        <tr><td>4</td><td>INT1 (External 1)</td><td>0013H</td><td>Pin P3.3 (active LOW)</td></tr>
+        <tr><td>5</td><td>Timer 1 (TF1)</td><td>001BH</td><td>Timer 1 overflow</td></tr>
+        <tr><td>6 (Lowest)</td><td>Serial (RI/TI)</td><td>0023H</td><td>Serial Rx complete / Tx complete</td></tr>
+      </table>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">IE Register (Interrupt Enable)</div>
+      <div class="diagram-art">
+  IE Register (Address: A8H)
+  ┌────┬────┬────┬────┬────┬────┬────┬────┐
+  │ EA │  - │  - │ ES │ET1 │EX1 │ET0 │EX0 │
+  └────┴────┴────┴────┴────┴────┴────┴────┘
+   Bit7                                  Bit0
+
+  EA  = Global Enable (1=enable all, 0=disable all)
+  ES  = Serial interrupt enable
+  ET1 = Timer 1 interrupt enable
+  EX1 = External INT1 enable
+  ET0 = Timer 0 interrupt enable
+  EX0 = External INT0 enable
+      </div>
+    </div>
+    <div class="callout info">
+      <div class="callout-title">📝 Remember</div>
+      To enable an interrupt: Set EA=1 (global enable) AND set the specific bit. E.g., to enable Timer 0: <code>IE = 0x82;</code> (EA=1, ET0=1)
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span><span class="p-chip">23242</span><span class="p-chip">22232</span><span class="p-chip">12223</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q6: Serial Transmission 9600 baud -->
+<div class="q-card" data-p="critical">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-critical"></div>
+    <div class="q-number">06</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Serial Communication</div>
+      <div class="q-title">C Program — Serial Transmission of String at 9600 Baud, 8-bit, 1 Stop Bit (Crystal 11.0592 MHz)</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--critical)">5×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-c">CRITICAL</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">⚙️ Step-by-Step: How to Calculate Timer Reload Value for Baud Rate</div>
+      <ul class="steps">
+        <li>
+          <div class="step-content">
+            <strong>Given:</strong> Crystal = 11.0592 MHz, Baud Rate = 9600, Mode 1 Serial (8-bit), Timer 1 Mode 2 (8-bit auto-reload)
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>Formula for Timer 1 reload value (TH1):</strong>
+            <div class="step-formula">TH1 = 256 − (Crystal / (384 × Baud Rate))</div>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            Substitute values:
+            <div class="step-formula">TH1 = 256 − (11,059,200 / (384 × 9600))<br>
+            TH1 = 256 − (11,059,200 / 3,686,400)<br>
+            TH1 = 256 − 3 = 253 = <strong>0xFD</strong></div>
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>SCON Setup:</strong> For Mode 1 (8-bit UART): SCON = 0x50 (SM0=0, SM1=1, REN=1)
+          </div>
+        </li>
+        <li>
+          <div class="step-content">
+            <strong>TMOD Setup:</strong> Timer 1, Mode 2 (auto-reload): TMOD = 0x20
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program — Transmit "YES" / "WELCOME" / "MSBTE" Serially</div>
+      <div class="code-block">
+<span class="cm">// Works for any string — change "WELCOME" to your required string</span>
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">serial_init</span>() {
+    TMOD = <span class="num">0x20</span>;     <span class="cm">// Timer 1, Mode 2 (auto-reload)</span>
+    TH1  = <span class="num">0xFD</span>;     <span class="cm">// 9600 baud @ 11.0592 MHz</span>
+    SCON = <span class="num">0x50</span>;     <span class="cm">// Mode 1 (8-bit UART), REN=1</span>
+    TR1  = <span class="num">1</span>;        <span class="cm">// Start Timer 1</span>
+}
+
+<span class="kw">void</span> <span class="fn">send_char</span>(<span class="kw">char</span> c) {
+    SBUF = c;            <span class="cm">// Load character into Serial Buffer</span>
+    <span class="kw">while</span>(TI == <span class="num">0</span>);    <span class="cm">// Wait for transmission complete</span>
+    TI = <span class="num">0</span>;            <span class="cm">// Clear TI flag</span>
+}
+
+<span class="kw">void</span> <span class="fn">send_string</span>(<span class="kw">char</span> *str) {
+    <span class="kw">while</span>(*str != <span class="str">'\0'</span>) {
+        <span class="fn">send_char</span>(*str);
+        str++;
+    }
+}
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="fn">serial_init</span>();
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        <span class="fn">send_string</span>(<span class="str">"WELCOME"</span>);  <span class="cm">// Change to YES/MSBTE/INDIA as needed</span>
+    }
+}
+      </div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-title">✅ Key Settings Summary</div>
+      TMOD=0x20 | TH1=0xFD | SCON=0x50 | TR1=1 → Always the same for 9600 baud @ 11.0592 MHz!
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span><span class="p-chip">22232</span><span class="p-chip">12223</span><span class="p-chip">314338</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q7: DC Motor -->
+<div class="q-card" data-p="critical">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-critical"></div>
+    <div class="q-number">07</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Motor Interfacing</div>
+      <div class="q-title">DC Motor — Interfacing Diagram &amp; C Program for Clockwise / Anticlockwise Rotation</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--critical)">5×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-c">CRITICAL</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">🔌 Interfacing Diagram (DC Motor ↔ 8051 via L293D)</div>
+      <div class="diagram-art">
+  8051 Port     L293D (H-Bridge IC)        DC Motor
+  ┌────────┐   ┌──────────────────┐      ┌────────┐
+  │ P2.0 ──┼───┼─ IN1             │      │        │
+  │ P2.1 ──┼───┼─ IN2    OUT1 ────┼──────┤ Motor  │
+  │ P2.2 ──┼───┼─ EN1    OUT2 ────┼──────┤        │
+  └────────┘   │         VCC2 ───────── +12V      │
+               │         GND  ─────────  GND      │
+               └──────────────────┘      └────────┘
+
+  H-Bridge Truth Table (L293D):
+  ┌─────┬─────┬────────────────────────┐
+  │ IN1 │ IN2 │ Motor Action           │
+  ├─────┼─────┼────────────────────────┤
+  │  1  │  0  │ Clockwise (Forward)    │
+  │  0  │  1  │ Anticlockwise (Reverse)│
+  │  0  │  0  │ Stop (coast)           │
+  │  1  │  1  │ Brake (fast stop)      │
+  └─────┴─────┴────────────────────────┘
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program — CW &amp; ACW Rotation with Delay</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="kw">sbit</span> IN1 = P2^<span class="num">0</span>;
+<span class="kw">sbit</span> IN2 = P2^<span class="num">1</span>;
+<span class="kw">sbit</span> EN  = P2^<span class="num">2</span>;
+
+<span class="kw">void</span> <span class="fn">delay</span>(<span class="kw">unsigned int</span> ms) {
+    <span class="kw">unsigned int</span> i, j;
+    <span class="kw">for</span>(i=<span class="num">0</span>; i&lt;ms; i++)
+        <span class="kw">for</span>(j=<span class="num">0</span>; j&lt;<span class="num">1275</span>; j++);
+}
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    EN = <span class="num">1</span>;              <span class="cm">// Enable motor driver</span>
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        <span class="cm">// Clockwise</span>
+        IN1 = <span class="num">1</span>; IN2 = <span class="num">0</span>;
+        <span class="fn">delay</span>(<span class="num">1000</span>);        <span class="cm">// Run 1 second CW</span>
+
+        <span class="cm">// Stop</span>
+        IN1 = <span class="num">0</span>; IN2 = <span class="num">0</span>;
+        <span class="fn">delay</span>(<span class="num">500</span>);
+
+        <span class="cm">// Anticlockwise</span>
+        IN1 = <span class="num">0</span>; IN2 = <span class="num">1</span>;
+        <span class="fn">delay</span>(<span class="num">1000</span>);        <span class="cm">// Run 1 second ACW</span>
+
+        <span class="cm">// Stop</span>
+        IN1 = <span class="num">0</span>; IN2 = <span class="num">0</span>;
+        <span class="fn">delay</span>(<span class="num">500</span>);
+    }
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">22232</span><span class="p-chip">12223</span><span class="p-chip">23242</span><span class="p-chip">314338</span><span class="p-chip">12425</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ HIGH ════════ -->
+<div class="sec-divider">
+  <div class="sec-divider-line"></div>
+  <div class="sec-divider-label sdl-high">⭐ High Priority — Appeared 4 Times</div>
+  <div class="sec-divider-line"></div>
+</div>
+
+<!-- Q8: Relay -->
+<div class="q-card" data-p="high">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-high"></div>
+    <div class="q-number">08</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Interfacing</div>
+      <div class="q-title">Relay Interfacing — Labelled Diagram with 8051</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--high)">4×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-h">HIGH</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">Why Relay needs a Driver Circuit?</div>
+      <div class="ans-text"><p>8051 output pins can supply max <strong>1.6 mA</strong>. A relay coil needs <strong>50–100 mA</strong>. So we use a <strong>BC547 NPN transistor</strong> as a switch driver, and a <strong>freewheeling diode (1N4007)</strong> to suppress back-EMF from the relay coil.</p></div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">🔌 Interfacing Diagram</div>
+      <div class="diagram-art">
+  8051           BC547        RELAY          Load (AC/DC)
+  ┌──────┐       ┌───┐    ┌──────────┐    ┌──────────┐
+  │      │       │   │    │  Coil    │    │ AC Bulb  │
+  │ P1.0 ┼──[1kΩ]┼─B │    │ ┌──────┐ │    │ or Motor │
+  │      │       │ C ┼────┼─┤      ├─┼──  └──────────┘
+  │  GND ┼───────┼─E │    │ └──────┘ │
+  └──────┘       └───┘    │    COM ──┼── Common
+                 │  ↑     │    NO  ──┼── Normally Open
+               +5V        │    NC  ──┼── Normally Closed
+                          └──────────┘
+  Freewheeling Diode (1N4007) across relay coil (cathode to +5V, anode to collector)
+  When P1.0 = HIGH → Transistor ON → Relay energizes → NO contact closes
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program — Relay ON/OFF</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="kw">sbit</span> RELAY = P1^<span class="num">0</span>;
+
+<span class="kw">void</span> <span class="fn">delay</span>(<span class="kw">unsigned int</span> ms) {
+    <span class="kw">unsigned int</span> i,j;
+    <span class="kw">for</span>(i=<span class="num">0</span>;i&lt;ms;i++) <span class="kw">for</span>(j=<span class="num">0</span>;j&lt;<span class="num">1275</span>;j++);
+}
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        RELAY = <span class="num">1</span>;    <span class="cm">// Relay ON (transistor conducts)</span>
+        <span class="fn">delay</span>(<span class="num">1000</span>);
+        RELAY = <span class="num">0</span>;    <span class="cm">// Relay OFF</span>
+        <span class="fn">delay</span>(<span class="num">1000</span>);
+    }
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span><span class="p-chip">22232</span><span class="p-chip">23242</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q9: Stepper Motor -->
+<div class="q-card" data-p="high">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-high"></div>
+    <div class="q-number">09</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Motor Interfacing</div>
+      <div class="q-title">Stepper Motor — Interfacing &amp; C Program (Clockwise / Anticlockwise)</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--high)">4×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-h">HIGH</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">Step Sequence (Full Step — 4-step sequence)</div>
+      <table class="cmp-table">
+        <tr><th>Step</th><th>Coil A (P2.0)</th><th>Coil B (P2.1)</th><th>Coil C (P2.2)</th><th>Coil D (P2.3)</th><th>Hex Value</th></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0x01 → CW</td></tr>
+        <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0x02</td></tr>
+        <tr><td>3</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0x04</td></tr>
+        <tr><td>4</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0x08</td></tr>
+        <tr><td colspan="5" style="text-align:center;color:#888">← Reverse order for Anticlockwise</td><td>0x08,04,02,01</td></tr>
+      </table>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">🔌 Interfacing — 8051 → ULN2003 → Stepper Motor</div>
+      <div class="diagram-art">
+  8051 Port P2      ULN2003 (Driver IC)    Stepper Motor
+  ┌──────────┐     ┌─────────────────┐    ┌──────────────┐
+  │ P2.0 ────┼─────┼─ IN1   OUT1 ───┼────┼── Coil A     │
+  │ P2.1 ────┼─────┼─ IN2   OUT2 ───┼────┼── Coil B     │
+  │ P2.2 ────┼─────┼─ IN3   OUT3 ───┼────┼── Coil C     │
+  │ P2.3 ────┼─────┼─ IN4   OUT4 ───┼────┼── Coil D     │
+  └──────────┘     │    COM ────────────── +12V           │
+                   └─────────────────┘    └──────────────┘
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="pp">#define</span> MOTOR P2
+
+<span class="kw">unsigned char</span> cw[]  = {<span class="num">0x01</span>, <span class="num">0x02</span>, <span class="num">0x04</span>, <span class="num">0x08</span>};
+<span class="kw">unsigned char</span> acw[] = {<span class="num">0x08</span>, <span class="num">0x04</span>, <span class="num">0x02</span>, <span class="num">0x01</span>};
+
+<span class="kw">void</span> <span class="fn">delay</span>(<span class="kw">unsigned int</span> ms) {
+    <span class="kw">unsigned int</span> i,j;
+    <span class="kw">for</span>(i=<span class="num">0</span>;i&lt;ms;i++) <span class="kw">for</span>(j=<span class="num">0</span>;j&lt;<span class="num">1275</span>;j++);
+}
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="kw">unsigned char</span> i;
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        <span class="cm">// Clockwise rotation</span>
+        <span class="kw">for</span>(i=<span class="num">0</span>; i&lt;<span class="num">4</span>; i++) {
+            MOTOR = cw[i];
+            <span class="fn">delay</span>(<span class="num">10</span>);
+        }
+        <span class="cm">// Anticlockwise rotation</span>
+        <span class="kw">for</span>(i=<span class="num">0</span>; i&lt;<span class="num">4</span>; i++) {
+            MOTOR = acw[i];
+            <span class="fn">delay</span>(<span class="num">10</span>);
+        }
+    }
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">12425</span><span class="p-chip">22232</span><span class="p-chip">314338</span><span class="p-chip">12223</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q10: 7-Segment -->
+<div class="q-card" data-p="high">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-high"></div>
+    <div class="q-number">10</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Display Interfacing</div>
+      <div class="q-title">7-Segment LED Display — Interfacing &amp; C Program to Display 0–9</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--high)">4×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-h">HIGH</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">7-Segment Segment Codes (Common Cathode)</div>
+      <div class="diagram-art">
+  Segments:  a=bit0, b=bit1, c=bit2, d=bit3, e=bit4, f=bit5, g=bit6
+
+  Digit  a  b  c  d  e  f  g   Hex
+  ─────────────────────────────────
+    0    1  1  1  1  1  1  0   0x3F
+    1    0  1  1  0  0  0  0   0x06
+    2    1  1  0  1  1  0  1   0x5B
+    3    1  1  1  1  0  0  1   0x4F
+    4    0  1  1  0  0  1  1   0x66
+    5    1  0  1  1  0  1  1   0x6D
+    6    1  0  1  1  1  1  1   0x7D
+    7    1  1  1  0  0  0  0   0x07
+    8    1  1  1  1  1  1  1   0x7F
+    9    1  1  1  1  0  1  1   0x6F
+  ─────────────────────────────────
+  Connect P1 to segments (a–g) via 330Ω resistors.
+  Common cathode → common pin to GND.
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program — Display 0 to 9</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+
+<span class="kw">unsigned char</span> seg[] = {
+    <span class="num">0x3F</span>, <span class="num">0x06</span>, <span class="num">0x5B</span>, <span class="num">0x4F</span>, <span class="num">0x66</span>,
+    <span class="num">0x6D</span>, <span class="num">0x7D</span>, <span class="num">0x07</span>, <span class="num">0x7F</span>, <span class="num">0x6F</span>
+};  <span class="cm">// 0–9 codes</span>
+
+<span class="kw">void</span> <span class="fn">delay</span>(<span class="kw">unsigned int</span> ms) {
+    <span class="kw">unsigned int</span> i,j;
+    <span class="kw">for</span>(i=<span class="num">0</span>;i&lt;ms;i++) <span class="kw">for</span>(j=<span class="num">0</span>;j&lt;<span class="num">1275</span>;j++);
+}
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="kw">unsigned char</span> i;
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        <span class="kw">for</span>(i=<span class="num">0</span>; i&lt;<span class="num">10</span>; i++) {
+            P1 = seg[i];
+            <span class="fn">delay</span>(<span class="num">500</span>);  <span class="cm">// 500ms delay between digits</span>
+        }
+    }
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">12425</span><span class="p-chip">23242</span><span class="p-chip">12223</span><span class="p-chip">314338</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q11: ADC 0808 -->
+<div class="q-card" data-p="high">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-high"></div>
+    <div class="q-number">11</div>
+    <div class="q-info">
+      <div class="q-topic-tag">ADC / Sensors</div>
+      <div class="q-title">ADC 0808 — Features, Interfacing &amp; C Program</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--high)">4×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-h">HIGH</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">Features of ADC 0808</div>
+      <ul class="ans-list">
+        <li>8-bit resolution (output: 0–255 for 0–5V input)</li>
+        <li>8-channel multiplexed analog input (IN0–IN7)</li>
+        <li>No zero adjust or full-scale adjust required</li>
+        <li>Single supply: +5V, TTL compatible</li>
+        <li>Conversion time: ~100 µs at 640 kHz clock</li>
+        <li>SOC (Start of Conversion) and EOC (End of Conversion) pins for handshaking</li>
+      </ul>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">Key Pin Functions</div>
+      <table class="cmp-table">
+        <tr><th>Pin</th><th>Name</th><th>Function</th></tr>
+        <tr><td>SOC / ALE</td><td>Start of Conversion</td><td>Pulse HIGH to start conversion</td></tr>
+        <tr><td>EOC</td><td>End of Conversion</td><td>Goes HIGH when conversion is complete</td></tr>
+        <tr><td>OE</td><td>Output Enable</td><td>HIGH to read output on D0–D7</td></tr>
+        <tr><td>A, B, C</td><td>Address</td><td>Select input channel (0–7)</td></tr>
+        <tr><td>D0–D7</td><td>Output</td><td>8-bit digital output</td></tr>
+      </table>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program — ADC 0808 Read &amp; Send to P2</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="kw">sbit</span> SOC = P3^<span class="num">0</span>;  <span class="cm">// Start of Conversion</span>
+<span class="kw">sbit</span> EOC = P3^<span class="num">1</span>;  <span class="cm">// End of Conversion</span>
+<span class="kw">sbit</span> OE  = P3^<span class="num">2</span>;  <span class="cm">// Output Enable</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="kw">unsigned char</span> result;
+    P1 = <span class="num">0xFF</span>;           <span class="cm">// P1 as input (ADC output)</span>
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        SOC = <span class="num">1</span>;          <span class="cm">// Start conversion</span>
+        SOC = <span class="num">0</span>;          <span class="cm">// Pulse</span>
+        <span class="kw">while</span>(EOC == <span class="num">0</span>); <span class="cm">// Wait for conversion done</span>
+        OE = <span class="num">1</span>;           <span class="cm">// Enable output</span>
+        result = P1;      <span class="cm">// Read 8-bit digital value</span>
+        OE = <span class="num">0</span>;
+        P2 = result;      <span class="cm">// Send to Port 2</span>
+    }
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">12425</span><span class="p-chip">23242</span><span class="p-chip">22232</span><span class="p-chip">23124</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q12: PIR -->
+<div class="q-card" data-p="high">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-high"></div>
+    <div class="q-number">12</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Sensors &amp; Interfacing</div>
+      <div class="q-title">PIR Motion Sensor — Interfacing &amp; C Program (Send value to P0)</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--high)">4×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-h">HIGH</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">What is a PIR Sensor?</div>
+      <div class="ans-text"><p><strong>PIR (Passive Infrared)</strong> sensor detects motion by sensing changes in infrared radiation from human/animal body heat. Output is <strong>HIGH (1)</strong> when motion detected, <strong>LOW (0)</strong> when no motion.</p></div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">🔌 Interfacing Diagram</div>
+      <div class="diagram-art">
+  PIR SENSOR MODULE         8051
+  ┌─────────────────┐    ┌────────────────────┐
+  │  VCC ───────────┼────┼── +5V              │
+  │  GND ───────────┼────┼── GND              │
+  │  OUT ───────────┼────┼── P1.0 (input)     │
+  └─────────────────┘    │                    │
+                         │  P0 = output port  │
+  OUT = HIGH → motion detected                │
+  OUT = LOW  → no motion          └────────────┘
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="kw">sbit</span> PIR = P1^<span class="num">0</span>;    <span class="cm">// PIR output to P1.0</span>
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    P1 = <span class="num">0xFF</span>;           <span class="cm">// Set P1 as input</span>
+    P0 = <span class="num">0x00</span>;           <span class="cm">// Clear P0</span>
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        <span class="kw">if</span>(PIR == <span class="num">1</span>) {   <span class="cm">// Motion detected</span>
+            P0 = <span class="num">0xFF</span>;   <span class="cm">// Turn ON all LEDs on P0</span>
+        } <span class="kw">else</span> {
+            P0 = <span class="num">0x00</span>;   <span class="cm">// Turn OFF</span>
+        }
+    }
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">22232</span><span class="p-chip">12223</span><span class="p-chip">23242</span><span class="p-chip">314338</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MEDIUM ════════ -->
+<div class="sec-divider">
+  <div class="sec-divider-line"></div>
+  <div class="sec-divider-label sdl-medium">Medium Priority — Appeared 3 Times</div>
+  <div class="sec-divider-line"></div>
+</div>
+
+<!-- Q13: 8051 Features -->
+<div class="q-card" data-p="medium">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-medium"></div>
+    <div class="q-number">13</div>
+    <div class="q-info">
+      <div class="q-topic-tag">8051 Microcontroller</div>
+      <div class="q-title">Features of 8051 Microcontroller</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--medium)">3×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-m">MEDIUM</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">Key Features of 8051</div>
+      <table class="cmp-table">
+        <tr><th>Feature</th><th>Details</th></tr>
+        <tr><td>CPU</td><td>8-bit CPU, Harvard Architecture</td></tr>
+        <tr><td>ROM</td><td>4 KB on-chip Program Memory (ROM)</td></tr>
+        <tr><td>RAM</td><td>128 bytes internal Data Memory (RAM)</td></tr>
+        <tr><td>I/O Ports</td><td>Four 8-bit ports: P0, P1, P2, P3 (32 I/O lines)</td></tr>
+        <tr><td>Timers</td><td>Two 16-bit Timer/Counter: Timer 0 &amp; Timer 1</td></tr>
+        <tr><td>Serial Port</td><td>Full-duplex UART serial port</td></tr>
+        <tr><td>Interrupts</td><td>6 interrupts: 2 external, 2 timers, 1 serial, 1 reset</td></tr>
+        <tr><td>Oscillator</td><td>On-chip oscillator for crystal up to 12 MHz</td></tr>
+        <tr><td>Power Modes</td><td>Idle mode and Power-down mode</td></tr>
+        <tr><td>Stack</td><td>Internal stack using 128 bytes RAM</td></tr>
+      </table>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">12425</span><span class="p-chip">22232</span><span class="p-chip">12223</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q14: LCD Display -->
+<div class="q-card" data-p="medium">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-medium"></div>
+    <div class="q-number">14</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Display Interfacing</div>
+      <div class="q-title">16×2 LCD — Display "WELCOME" / "HELLO" / "MSBTE" + Interfacing Diagram</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--medium)">3×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-m">MEDIUM</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">LCD Pins — RS and RW Function</div>
+      <table class="cmp-table">
+        <tr><th>Pin</th><th>Name</th><th>Function</th></tr>
+        <tr><td>RS=0</td><td>Register Select</td><td>Command mode (send commands like clear, cursor)</td></tr>
+        <tr><td>RS=1</td><td>Register Select</td><td>Data mode (send characters to display)</td></tr>
+        <tr><td>RW=0</td><td>Read/Write</td><td>Write to LCD (most common)</td></tr>
+        <tr><td>RW=1</td><td>Read/Write</td><td>Read from LCD</td></tr>
+        <tr><td>EN</td><td>Enable</td><td>Pulse HIGH→LOW to latch data</td></tr>
+      </table>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">🔌 Interfacing Diagram</div>
+      <div class="diagram-art">
+  8051             16×2 LCD
+  ┌──────┐        ┌───────────────────────────┐
+  │  P1  ├────────┤ D0–D7 (Data pins 7–14)    │
+  │P3.0  ├────────┤ RS (pin 4)                │
+  │P3.1  ├────────┤ RW (pin 5)  → Connect GND │
+  │P3.2  ├────────┤ EN (pin 6)                │
+  │ GND  ├────────┤ VSS (pin 1), K (pin 16)   │
+  │ +5V  ├────────┤ VDD (pin 2), A (pin 15)   │
+  └──────┘        │ VEE (pin 3) → 10kΩ pot    │
+                  └───────────────────────────┘
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program — Display "WELCOME" on 16×2 LCD</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="pp">#define</span> LCD P1
+<span class="kw">sbit</span> RS = P3^<span class="num">0</span>;
+<span class="kw">sbit</span> RW = P3^<span class="num">1</span>;
+<span class="kw">sbit</span> EN = P3^<span class="num">2</span>;
+
+<span class="kw">void</span> <span class="fn">delay</span>(<span class="kw">unsigned int</span> ms) {
+    <span class="kw">unsigned int</span> i,j;
+    <span class="kw">for</span>(i=<span class="num">0</span>;i&lt;ms;i++) <span class="kw">for</span>(j=<span class="num">0</span>;j&lt;<span class="num">1275</span>;j++);
+}
+
+<span class="kw">void</span> <span class="fn">lcd_cmd</span>(<span class="kw">unsigned char</span> cmd) {
+    LCD = cmd; RS = <span class="num">0</span>; RW = <span class="num">0</span>;
+    EN = <span class="num">1</span>; <span class="fn">delay</span>(<span class="num">1</span>); EN = <span class="num">0</span>;
+}
+
+<span class="kw">void</span> <span class="fn">lcd_data</span>(<span class="kw">unsigned char</span> dat) {
+    LCD = dat; RS = <span class="num">1</span>; RW = <span class="num">0</span>;
+    EN = <span class="num">1</span>; <span class="fn">delay</span>(<span class="num">1</span>); EN = <span class="num">0</span>;
+}
+
+<span class="kw">void</span> <span class="fn">lcd_string</span>(<span class="kw">char</span> *str) {
+    <span class="kw">while</span>(*str) { <span class="fn">lcd_data</span>(*str++); }
+}
+
+<span class="kw">void</span> <span class="fn">lcd_init</span>() {
+    <span class="fn">lcd_cmd</span>(<span class="num">0x38</span>);  <span class="cm">// 8-bit, 2-line, 5×7 font</span>
+    <span class="fn">lcd_cmd</span>(<span class="num">0x0C</span>);  <span class="cm">// Display ON, cursor OFF</span>
+    <span class="fn">lcd_cmd</span>(<span class="num">0x06</span>);  <span class="cm">// Auto-increment cursor</span>
+    <span class="fn">lcd_cmd</span>(<span class="num">0x01</span>);  <span class="cm">// Clear display</span>
+    <span class="fn">delay</span>(<span class="num">2</span>);
+}
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="fn">lcd_init</span>();
+    <span class="fn">lcd_cmd</span>(<span class="num">0x80</span>);       <span class="cm">// Set cursor to row 1, col 1</span>
+    <span class="fn">lcd_string</span>(<span class="str">"WELCOME"</span>); <span class="cm">// Change to HELLO, MSBTE etc.</span>
+    <span class="kw">while</span>(<span class="num">1</span>);
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span><span class="p-chip">22232</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q15: LM35 -->
+<div class="q-card" data-p="medium">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-medium"></div>
+    <div class="q-number">15</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Sensors &amp; Interfacing</div>
+      <div class="q-title">LM35 Temperature Sensor — Interfacing &amp; C Program</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--medium)">3×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-m">MEDIUM</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">LM35 Pin Functions</div>
+      <div class="diagram-art">
+  LM35 (TO-92 Package — flat side facing you)
+  ┌─────────────────────────────────────┐
+  │  Pin 1 (Left)  → VCC (+4V to +30V) │
+  │  Pin 2 (Mid)   → Vout (10mV/°C)    │
+  │  Pin 3 (Right) → GND               │
+  └─────────────────────────────────────┘
+  Output: 10 mV per °C  →  25°C = 250 mV = 0.25V
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">🔌 Interfacing: LM35 → ADC 0808 → 8051</div>
+      <div class="diagram-art">
+  +5V ──── LM35 VCC
+  GND ──── LM35 GND
+  LM35 Vout ──── ADC 0808 IN0 (analog input)
+  ADC 0808 D0–D7 ──── 8051 P1 (digital output)
+  SOC, EOC, OE ──── 8051 P3 control pins
+  ADC result on P1 = temperature × 2 (approx.)
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="kw">sbit</span> SOC = P3^<span class="num">0</span>;
+<span class="kw">sbit</span> EOC = P3^<span class="num">1</span>;
+<span class="kw">sbit</span> OE  = P3^<span class="num">2</span>;
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="kw">unsigned char</span> temp;
+    P1 = <span class="num">0xFF</span>;
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        SOC = <span class="num">1</span>; SOC = <span class="num">0</span>;   <span class="cm">// Start ADC conversion</span>
+        <span class="kw">while</span>(!EOC);         <span class="cm">// Wait till done</span>
+        OE = <span class="num">1</span>;
+        temp = P1;           <span class="cm">// Read ADC output</span>
+        OE = <span class="num">0</span>;
+        P2 = temp;           <span class="cm">// Display temperature value</span>
+        <span class="cm">// temp value = (Voltage/5) × 255 → approx °C × 2</span>
+    }
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span><span class="p-chip">22232</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q16: Dev Tools -->
+<div class="q-card" data-p="medium">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-medium"></div>
+    <div class="q-number">16</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Development Tools</div>
+      <div class="q-title">Software Development Tools for 8051 — Assembler, Compiler, Cross-Compiler, Editor, Debugger, Linker, Emulator</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--medium)">3×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-m">MEDIUM</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">All 7 Development Tools Explained</div>
+      <table class="cmp-table">
+        <tr><th>Tool</th><th>Definition</th><th>Example</th></tr>
+        <tr><td><strong>Editor</strong></td><td>Software to write and edit source code. No compilation, just text editing.</td><td>Notepad, Keil µVision editor</td></tr>
+        <tr><td><strong>Assembler</strong></td><td>Converts Assembly language program into machine code (hex file). One-to-one translation.</td><td>A51 Assembler (Keil)</td></tr>
+        <tr><td><strong>Compiler</strong></td><td>Converts high-level C language into machine code for the same machine running the compiler.</td><td>Keil C51 Compiler</td></tr>
+        <tr><td><strong>Cross-Compiler</strong></td><td>Compiles code on one platform (PC) to run on a different target platform (8051). Most embedded compilers are cross-compilers.</td><td>SDCC, Keil (PC → 8051)</td></tr>
+        <tr><td><strong>Linker</strong></td><td>Combines multiple object files into a single executable. Resolves external references between modules.</td><td>BL51 Linker (Keil)</td></tr>
+        <tr><td><strong>Debugger</strong></td><td>Tool to test and find errors in the program. Allows step-by-step execution, breakpoints, and register viewing.</td><td>Keil µVision Debugger</td></tr>
+        <tr><td><strong>Emulator</strong></td><td>Hardware/software that simulates the microcontroller on PC without needing actual hardware. Used for testing.</td><td>Proteus, 8051 Emulator</td></tr>
+      </table>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">12425</span><span class="p-chip">22232</span><span class="p-chip">23242</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ LOW ════════ -->
+<div class="sec-divider">
+  <div class="sec-divider-line"></div>
+  <div class="sec-divider-label sdl-low">Low Priority — Appeared 2 Times</div>
+  <div class="sec-divider-line"></div>
+</div>
+
+<!-- Q17: Triangular DAC waveform -->
+<div class="q-card" data-p="low">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-low"></div>
+    <div class="q-number">17</div>
+    <div class="q-info">
+      <div class="q-topic-tag">DAC / Waveform Generation</div>
+      <div class="q-title">C Program — Generate Triangular Waveform using DAC</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--low)">2×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-l">LOW</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">How Triangular Wave Works</div>
+      <div class="ans-text"><p>Count <strong>UP from 0 to 255</strong> → output increases (rising slope), then count <strong>DOWN from 255 to 0</strong> → output decreases (falling slope). Connect DAC 0808 output to P1.</p></div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="pp">#define</span> DAC P1
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="kw">unsigned char</span> i;
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        <span class="cm">// Rising slope: 0 → 255</span>
+        <span class="kw">for</span>(i=<span class="num">0</span>; i&lt;<span class="num">255</span>; i++)
+            DAC = i;
+        <span class="cm">// Falling slope: 255 → 0</span>
+        <span class="kw">for</span>(i=<span class="num">255</span>; i&gt;<span class="num">0</span>; i--)
+            DAC = i;
+    }
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">22232</span><span class="p-chip">12425</span>
+    </div>
+  </div>
+</div>
+
+<!-- Q18: Ultrasonic -->
+<div class="q-card" data-p="low">
+  <div class="q-header" onclick="toggle(this)">
+    <div class="q-priority-bar pb-low"></div>
+    <div class="q-number">18</div>
+    <div class="q-info">
+      <div class="q-topic-tag">Sensors &amp; Interfacing</div>
+      <div class="q-title">Ultrasonic Sensor (HC-SR04) — Interfacing &amp; C Program (Output on P0)</div>
+    </div>
+    <div class="q-meta-right">
+      <div class="freq-chip" style="color:var(--low)">2×</div>
+      <div class="freq-sub">repeated</div>
+      <div class="p-badge pb-l">LOW</div>
+      <div class="expand-icon">▼</div>
+    </div>
+  </div>
+  <div class="q-answer">
+    <div class="ans-section">
+      <div class="ans-heading">How HC-SR04 Works</div>
+      <div class="ans-text">
+        <p>Send a <strong>10 µs HIGH pulse on TRIG pin</strong> → sensor sends 8 ultrasonic pulses → measures time for echo to return → <strong>ECHO pin goes HIGH</strong> for the duration of the round trip. Distance = (time × speed of sound) / 2.</p>
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">🔌 Interfacing Diagram</div>
+      <div class="diagram-art">
+  HC-SR04            8051
+  ┌──────────┐    ┌──────────────────┐
+  │ VCC ─────┼────┼── +5V            │
+  │ GND ─────┼────┼── GND            │
+  │ TRIG ────┼────┼── P3.0 (output)  │
+  │ ECHO ────┼────┼── P3.1 (input)   │
+  └──────────┘    │  P0 = output port│
+                  └──────────────────┘
+      </div>
+    </div>
+    <div class="ans-section">
+      <div class="ans-heading">💻 C Program</div>
+      <div class="code-block">
+<span class="inc">#include</span> <span class="str">&lt;reg51.h&gt;</span>
+<span class="kw">sbit</span> TRIG = P3^<span class="num">0</span>;
+<span class="kw">sbit</span> ECHO = P3^<span class="num">1</span>;
+
+<span class="kw">void</span> <span class="fn">delay_us</span>(<span class="kw">unsigned int</span> us) {
+    <span class="kw">unsigned int</span> i;
+    <span class="kw">for</span>(i=<span class="num">0</span>;i&lt;us;i++);
+}
+
+<span class="kw">void</span> <span class="fn">main</span>() {
+    <span class="kw">unsigned int</span> dist = <span class="num">0</span>;
+    P3 = <span class="num">0xFF</span>;
+    <span class="kw">while</span>(<span class="num">1</span>) {
+        <span class="cm">// Send 10µs trigger pulse</span>
+        TRIG = <span class="num">0</span>; <span class="fn">delay_us</span>(<span class="num">2</span>);
+        TRIG = <span class="num">1</span>; <span class="fn">delay_us</span>(<span class="num">10</span>);
+        TRIG = <span class="num">0</span>;
+
+        <span class="cm">// Measure echo pulse width</span>
+        <span class="kw">while</span>(ECHO == <span class="num">0</span>);  <span class="cm">// Wait for echo start</span>
+        dist = <span class="num">0</span>;
+        <span class="kw">while</span>(ECHO == <span class="num">1</span>) { dist++; <span class="fn">delay_us</span>(<span class="num">1</span>); }
+
+        P0 = (dist &amp; <span class="num">0xFF</span>);  <span class="cm">// Send lower 8 bits to P0</span>
+    }
+}
+      </div>
+    </div>
+    <div class="papers-row">
+      <span class="p-chip-label">Appeared in:</span>
+      <span class="p-chip">23124</span><span class="p-chip">12425</span>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  22471 · Microcontroller &amp; Applications · Complete Answer Bank · MSBTE Diploma · All 18 Repeated Questions Answered
+</footer>
+
+<script>
+// Toggle open/close
+function toggle(header) {
+  const answer = header.nextElementSibling;
+  const icon = header.querySelector('.expand-icon');
+  const isOpen = answer.classList.contains('open');
+  answer.classList.toggle('open');
+  icon.classList.toggle('open');
+  header.classList.toggle('open');
+}
+
+// Filter by priority
+function filter(priority, btn) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.q-card').forEach(card => {
+    if (priority === 'all' || card.dataset.p === priority) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  document.querySelectorAll('.sec-divider').forEach(d => {
+    d.style.display = priority === 'all' ? 'flex' : 'none';
+  });
+}
+
+function expandAll() {
+  document.querySelectorAll('.q-answer').forEach(a => a.classList.add('open'));
+  document.querySelectorAll('.expand-icon').forEach(i => i.classList.add('open'));
+  document.querySelectorAll('.q-header').forEach(h => h.classList.add('open'));
+}
+
+function collapseAll() {
+  document.querySelectorAll('.q-answer').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.expand-icon').forEach(i => i.classList.remove('open'));
+  document.querySelectorAll('.q-header').forEach(h => h.classList.remove('open'));
+}
+
+// Open first card by default
+document.querySelector('.q-header').click();
+</script>
+
+</body>
+</html>
